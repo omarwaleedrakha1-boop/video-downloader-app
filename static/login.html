@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>دخول</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="blob blob-a"></div>
+<div class="blob blob-b"></div>
+
+<main class="page">
+  <header class="top">
+    <div class="mark">تح</div>
+    <h1>تحميل فيديو</h1>
+    <p class="sub">الموقع ده محتاج كلمة السر عشان يفتح.</p>
+  </header>
+
+  <section class="card form-card">
+    <form id="login">
+      <label class="label" for="passphrase">كلمة السر</label>
+      <input id="passphrase" type="password" autocomplete="current-password" required>
+      <button id="submit" class="btn" type="submit">دخول</button>
+      <p id="error" class="error-hint" style="margin-top:14px" hidden></p>
+    </form>
+  </section>
+</main>
+
+<script>
+const form = document.getElementById('login');
+const pass = document.getElementById('passphrase');
+const err = document.getElementById('error');
+const btn = document.getElementById('submit');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  err.hidden = true;
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passphrase: pass.value }),
+    });
+    if (res.ok) {
+      window.location.replace('/');
+      return;
+    }
+    const data = await res.json().catch(() => ({}));
+    err.textContent = data.error || 'كلمة السر غلط.';
+    err.hidden = false;
+  } catch (e) {
+    err.textContent = 'مش قادر أوصل للسيرفر.';
+    err.hidden = false;
+  }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>

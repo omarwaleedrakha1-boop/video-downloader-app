@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>تحميل فيديو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="blob blob-a"></div>
+<div class="blob blob-b"></div>
+
+<main class="page">
+  <header class="top">
+    <div class="mark">تح</div>
+    <h1>تحميل فيديو</h1>
+    <p class="sub">حط لينك الفيديو من أي منصة، وهيترفع لك كملف جاهز على جهازك.</p>
+  </header>
+
+  <section class="card form-card">
+    <form id="form" autocomplete="off">
+      <label class="label" for="url">لينك الفيديو</label>
+      <input id="url" name="url" type="url" dir="ltr" inputmode="url"
+             placeholder="https://..." required>
+
+      <div class="row">
+        <div class="field">
+          <span class="label">النوع</span>
+          <div class="segmented" role="radiogroup" aria-label="النوع">
+            <button type="button" class="seg is-on" data-mode="video" role="radio" aria-checked="true">فيديو</button>
+            <button type="button" class="seg" data-mode="audio" role="radio" aria-checked="false">صوت MP3</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="quality">الجودة</label>
+          <select id="quality" name="quality">
+            <option value="720" selected>720p</option>
+            <option value="480">480p</option>
+            <option value="360">360p</option>
+            <option value="1080">1080p</option>
+            <option value="">الأفضل (ممكن يعدّي الحد)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="submit" class="btn" type="submit">حمّل الملف</button>
+    </form>
+  </section>
+
+  <section id="status" class="card status-card" hidden>
+    <div class="status-head">
+      <div>
+        <p class="label" id="stage-label">جاري التحضير</p>
+        <h2 id="title" class="title">&nbsp;</h2>
+      </div>
+      <span id="percent" class="percent">0%</span>
+    </div>
+    <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+    <p id="meta" class="meta"></p>
+    <div id="result" class="result" hidden>
+      <div>
+        <p class="label">الملف جاهز</p>
+        <p id="file-line" class="file-line"></p>
+      </div>
+      <a id="download" class="btn btn-inline" href="#">نزّل الملف</a>
+    </div>
+    <div id="error-box" class="error-box" hidden>
+      <p id="error-hint" class="error-hint"></p>
+      <p id="error-text" class="error-text"></p>
+    </div>
+  </section>
+
+  <section class="card notes-card">
+    <h3>قبل ما تبدأ</h3>
+    <ul>
+      <li>بيشتغل مع إنستجرام، إكس (تويتر)، فيسبوك، تيك توك، ديلي موشن، ساوند كلاود، وأرشيف.</li>
+      <li>البوستات الخاصة أو الحساسة بتحتاج تسجيل دخول، فممكن ترفض.</li>
+      <li>أقصى حجم للملف ١٢٠ ميجا، والملفات بتتمسح من السيرفر بعد نص ساعة.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

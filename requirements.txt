@@ -1,0 +1,6 @@
+# The app itself needs only the Python standard library.
+# yt-dlp does the work; curl_cffi lets it look like a real browser, which
+# TikTok and Dailymotion require from datacenter IPs.
+# yt-dlp pins matter: curl_cffi above 0.16 is rejected by yt-dlp 2026.10.21.
+yt-dlp==2026.10.21
+curl_cffi>=0.10,<0.17

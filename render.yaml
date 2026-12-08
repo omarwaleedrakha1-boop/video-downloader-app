@@ -1,0 +1,25 @@
+# Render Blueprint: free web service running the Dockerfile.
+# Deploy by pushing this folder to a Git repo and pointing Render at it,
+# or by creating a Web Service from the Dockerfile in the dashboard.
+# Free plan: 0.1 CPU / 512 MB RAM, no persistent disk, sleeps after 15 min idle.
+services:
+  - type: web
+    name: video-downloader
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      # Render generates a long random passphrase; read it from the dashboard
+      - key: ACCESS_PASSPHRASE
+        generateValue: true
+      - key: MAX_CONCURRENT_JOBS
+        value: "1"
+      - key: MAX_FILESIZE_MB
+        value: "120"
+      - key: JOB_TTL_SECONDS
+        value: "1800"
+      - key: DOWNLOAD_DIR
+        value: /data
